@@ -7,6 +7,18 @@
 #define studentsMIN 5
 #define studentsMAX 15
 
+static void *xmalloc(size_t n)
+{
+	void *p = malloc(n);
+	if(p == NULL)
+	{
+		fprintf(stderr, "Out of memory\n");
+		exit(EXIT_FAILURE);
+	}
+	return p;
+}
+
+
 struct Student{
   int ID;
   char firstName[firstNameSize+2];
@@ -46,7 +58,6 @@ int main(){
 
   sizeptr = &classSize;
   int i,j;
-	struct Student *temp;
 
   if(classSize >= studentsMIN){
     struct Student *root = NULL;
@@ -407,7 +418,7 @@ int found(struct Student *root,int id){
     return found(root->left, id);
 }
 struct Student *NewNode(int id){
-  struct Student *info = (struct Student *) malloc( sizeof(struct Student) );
+  struct Student *info = (struct Student *) xmalloc( sizeof(struct Student) );
   info->ID = id;
   
   printf("What is the first name of the student? ");
