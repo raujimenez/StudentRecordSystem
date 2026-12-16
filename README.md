@@ -17,4 +17,4 @@ make            # builds Array_Based/arrayBased, BinarySearchTree/bst, Dynamic_M
 make clean
 ```
 
-Each program asks for the class size, then first name, last name and score for each student. Names longer than 20 characters are truncated and the rest of the line is discarded. More information on each version is in its sub directory.
+Each program asks for the class size, then first name, last name and score for each student (plus an ID in the BST version and a zipcode in the BST and linked-list versions). Names are read into a 22-byte buffer (keeping up to 21 characters, truncating longer input and discarding the rest of the line) and displayed in 20-character columns. More information on each version is in its sub directory.

@@ -553,7 +553,7 @@ void sortScore(char **first, char **last, float *score, int size )
 {
 	int i,j;
 
-	char *swapFirst = (char *) calloc (firstNameSize + 2, sizeof(char));
+	char *swapFirst = (char *) xcalloc(firstNameSize + 2, sizeof(char));
 	char *swapLast = (char *) xcalloc(lastNameSize + 2, sizeof(char));
 	//bubble sort it
 	for(i = 0; i< size-1; i++)
@@ -620,7 +620,7 @@ void sortLastName(char **first, char **last, float *score, int size )
 {
 	int i,j;
 
-	char *swapFirst = (char *) calloc (firstNameSize + 2, sizeof(char));
+	char *swapFirst = (char *) xcalloc(firstNameSize + 2, sizeof(char));
 	char *swapLast = (char *) xcalloc(lastNameSize + 2, sizeof(char));
 
 	//bubble sort it
@@ -691,7 +691,7 @@ void medianScore(char **first, char **last, float *score, int size )
 	//reuse sorting code from other function
 	int i,j,median;
 
-	char *swapFirst = (char *) calloc (firstNameSize + 2, sizeof(char));
+	char *swapFirst = (char *) xcalloc(firstNameSize + 2, sizeof(char));
 	char *swapLast = (char *) xcalloc(lastNameSize + 2, sizeof(char));
 	//bubble sort it
 	for(i = 0; i< size-1; i++)
