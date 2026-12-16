@@ -7,6 +7,29 @@
 #define studentsMIN 5
 #define studentsMAX 15
 
+static void *xcalloc(size_t n, size_t size)
+{
+	void *p = calloc(n, size);
+	if(p == NULL)
+	{
+		fprintf(stderr, "Out of memory\n");
+		exit(EXIT_FAILURE);
+	}
+	return p;
+}
+
+static void *xrealloc(void *old, size_t n)
+{
+	void *p = realloc(old, n);
+	if(p == NULL && n != 0)
+	{
+		fprintf(stderr, "Out of memory\n");
+		exit(EXIT_FAILURE);
+	}
+	return p;
+}
+
+
 void printRecords(char **first, char** last, float *score, int size );
 void addRecords(char ***first, char*** last, float **score, int *size );
 void deleteRecords(char ***first, char*** last, float **score, int *size );
@@ -32,15 +55,15 @@ int main()
 	if(classSize >= studentsMIN) //is class size within range of lab requirements?
 	{
 			//store first names and last names in one 2D character array
-      char **firstNamesOfStudents = (char **) calloc(classSize,sizeof(char *)); //holds addresses of first names
-      char **lastNamesOfStudents = (char **) calloc(classSize,sizeof(char *)); //holds addresses of last names
-      float *scoreOfStudents = (float *) calloc(classSize,sizeof(float)); //stores grades
+      char **firstNamesOfStudents = (char **) xcalloc(classSize,sizeof(char *)); //holds addresses of first names
+      char **lastNamesOfStudents = (char **) xcalloc(classSize,sizeof(char *)); //holds addresses of last names
+      float *scoreOfStudents = (float *) xcalloc(classSize,sizeof(float)); //stores grades
 
       //populate both arrays with spaces to make table easier
       for(i =0; i< classSize; i++)
       {
-          firstNamesOfStudents[i] = ( char *) calloc(firstNameSize+2, sizeof(char));
-          lastNamesOfStudents[i] = (char *) calloc(lastNameSize+2, sizeof(char));
+          firstNamesOfStudents[i] = ( char *) xcalloc(firstNameSize+2, sizeof(char));
+          lastNamesOfStudents[i] = (char *) xcalloc(lastNameSize+2, sizeof(char));
 	    }
 
 			//get input for names of students and grades
@@ -266,20 +289,20 @@ void addRecords(char ***first, char*** last, float **score, int *size )
 {
 	(*size)++;
 	printf("\nnew class size is %d\n\n", *size);
-	*first = (char **) realloc(*first , (*size) * sizeof(char*));
-	*last = (char **) realloc(*last , (*size) * sizeof(char*));
-	*score = (float *) realloc(*score , (*size) * sizeof(float));			
+	*first = (char **) xrealloc(*first , (*size) * sizeof(char*));
+	*last = (char **) xrealloc(*last , (*size) * sizeof(char*));
+	*score = (float *) xrealloc(*score , (*size) * sizeof(float));			
 	//add a row to database ie new name
 	
-	(*first)[(*size)-1] = (char *) calloc(firstNameSize + 2 , sizeof(char));
-	(*last)[(*size)-1] = (char *) calloc(lastNameSize + 2 , sizeof(char));
+	(*first)[(*size)-1] = (char *) xcalloc(firstNameSize + 2 , sizeof(char));
+	(*last)[(*size)-1] = (char *) xcalloc(lastNameSize + 2 , sizeof(char));
 
 
 	//user input
 	printf("What is the first name of the new student? ");
 	fgets((*first)[(*size)-1],firstNameSize + 2,stdin);
 	char *ptr;
-	int j,i;
+	int j;
 	//clean in case of a overflow.
 	if((ptr = strchr((*first)[(*size)-1], '\n')))
 		*ptr = 0;
@@ -350,7 +373,7 @@ void addRecords(char ***first, char*** last, float **score, int *size )
 
 void deleteRecords(char ***first, char ***last, float **score, int *size )
 {
-	char *search = (char *) calloc(lastNameSize+2, sizeof(char)), *ptr;
+	char *search = (char *) xcalloc(lastNameSize+2, sizeof(char)), *ptr;
 	int j;
 	
 	printf("\nWhat is the last name? ");
@@ -377,7 +400,7 @@ void deleteRecords(char ***first, char ***last, float **score, int *size )
 		if( search[j] >= 'a' && search[j] <= 'z')
 			search[j]-=32;	
 	}
-	char *temp = (char *) calloc(firstNameSize+2,sizeof(char)); 
+	char *temp = (char *) xcalloc(firstNameSize+2,sizeof(char)); 
 	int counter = 0;
 	j = 0;
 	int *a = &j;
@@ -403,9 +426,9 @@ void deleteRecords(char ***first, char ***last, float **score, int *size )
 			free((*first)[(*size)-1]);
 
 			(*size)--;
-			*last = (char**) realloc(*last, (*size)*sizeof(char*));
-			*first = (char**) realloc(*first, (*size)*sizeof(char*));
-			*score = (float*) realloc(*score, (*size)*sizeof(float));
+			*last = (char**) xrealloc(*last, (*size)*sizeof(char*));
+			*first = (char**) xrealloc(*first, (*size)*sizeof(char*));
+			*score = (float*) xrealloc(*score, (*size)*sizeof(float));
 			
 			*a = 0; //go back to beginning
 		}else
@@ -437,7 +460,7 @@ void deleteRecords(char ***first, char ***last, float **score, int *size )
 
 void searchLast(char **first, char **last, float *score, int size )
 {
-	char *lastName = (char *)calloc(lastNameSize+2,sizeof(char));
+	char *lastName = (char *)xcalloc(lastNameSize+2,sizeof(char));
 	int i;
 
 
@@ -531,7 +554,7 @@ void sortScore(char **first, char **last, float *score, int size )
 	int i,j;
 
 	char *swapFirst = (char *) calloc (firstNameSize + 2, sizeof(char));
-	char *swapLast = (char *) calloc(lastNameSize + 2, sizeof(char));
+	char *swapLast = (char *) xcalloc(lastNameSize + 2, sizeof(char));
 	//bubble sort it
 	for(i = 0; i< size-1; i++)
 	{
@@ -598,7 +621,7 @@ void sortLastName(char **first, char **last, float *score, int size )
 	int i,j;
 
 	char *swapFirst = (char *) calloc (firstNameSize + 2, sizeof(char));
-	char *swapLast = (char *) calloc(lastNameSize + 2, sizeof(char));
+	char *swapLast = (char *) xcalloc(lastNameSize + 2, sizeof(char));
 
 	//bubble sort it
 	for(i = 0; i< size-1; i++)
@@ -669,7 +692,7 @@ void medianScore(char **first, char **last, float *score, int size )
 	int i,j,median;
 
 	char *swapFirst = (char *) calloc (firstNameSize + 2, sizeof(char));
-	char *swapLast = (char *) calloc(lastNameSize + 2, sizeof(char));
+	char *swapLast = (char *) xcalloc(lastNameSize + 2, sizeof(char));
 	//bubble sort it
 	for(i = 0; i< size-1; i++)
 	{

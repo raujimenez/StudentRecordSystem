@@ -7,6 +7,18 @@
 #define studentsMIN 5
 #define studentsMAX 15
 
+static void *xmalloc(size_t n)
+{
+	void *p = malloc(n);
+	if(p == NULL)
+	{
+		fprintf(stderr, "Out of memory\n");
+		exit(EXIT_FAILURE);
+	}
+	return p;
+}
+
+
 struct Student{
     char firstName[firstNameSize+2];
     char lastName[lastNameSize+2];
@@ -50,7 +62,7 @@ int main(){
 
     //class data
 		for(i = 0; i<classSize; i++){
-			struct Student *info = (struct Student *) malloc(sizeof(struct Student));
+			struct Student *info = (struct Student *) xmalloc(sizeof(struct Student));
 
 			printf("What is the first name of student %d? ", i+1 );
 			fgets(info->firstName, firstNameSize+2,stdin);
@@ -154,7 +166,7 @@ int main(){
   			case 0:
   				printf("\nThank you for using the program!\n\nThe program will now exit.\n");
                 
-                for(i = 0; i < classSize; i++){ //free up the memory
+                while(head != NULL){ //free up the memory
                     temp = head->next;
                     free(head);
                     head = temp; //will result in head = null at end
@@ -204,7 +216,6 @@ int main(){
 //----------------------------------------------------------------------------------------------------------------------------
 
 void printRecords(int size){
-	int i = 0;
 
 	if(size > 0)
 	{
@@ -234,7 +245,7 @@ void printRecords(int size){
 void addStudent(){
   struct Student *temp;
   int j;
-  struct Student *info = (struct Student *) malloc(sizeof(struct Student));
+  struct Student *info = (struct Student *) xmalloc(sizeof(struct Student));
   if(head == NULL) //add at beggining if nothing exists
       head = info;
   else{ //GO TO END
@@ -413,7 +424,7 @@ void rangeScore(){
     }
     float min, max;
     int bubble;
-    struct Student *temp, *ahead = NULL, *swap = (struct Student *)malloc(sizeof(struct Student));
+    struct Student *temp, *ahead = NULL, *swap = (struct Student *)xmalloc(sizeof(struct Student));
     do{
         bubble = 0;
         for(temp = head;temp->next != ahead;temp = temp->next){
@@ -474,7 +485,7 @@ void rangeScore(){
 }
 
 void median(){
-  struct Student *temp,*ahead = NULL,*swap = (struct Student *) malloc(sizeof(struct Student));
+  struct Student *temp,*ahead = NULL,*swap = (struct Student *) xmalloc(sizeof(struct Student));
   //sort data
   if(head == NULL){
       printf("\nNo students in database.\n");

@@ -14,6 +14,27 @@ void sortLastName(char *first, char* last, float score[], int size );
 void maxScore(char *first, char* last, float score[], int size );
 void minScore(char *first, char* last, float score[], int size );
 
+/* Reads one line into dst (at most cap-1 characters). Strips the trailing
+   newline; if the line was longer than the buffer, discards the rest of it so
+   it is not left in stdin for the next read. */
+static void read_line(char *dst, int cap)
+{
+	if(fgets(dst, cap, stdin) == NULL)
+	{
+		dst[0] = '\0';
+		return;
+	}
+	char *nl = strchr(dst, '\n');
+	if(nl)
+		*nl = '\0';
+	else
+	{
+		int toss;
+		while((toss = fgetc(stdin)) != '\n' && toss != EOF)
+			;
+	}
+}
+
 int main()
 {
 	printf("\nThis program will store and manage student records through the use of menus.\n\n");
@@ -64,42 +85,12 @@ int main()
 			
 			//firstname
 			printf("What is the first name of student %d? ", i+1 ); //first name
-			fgets(firstNamesOfStudents[i], firstNameSize+2,stdin);
-			for(j = 0; j<firstNameSize+2;j++)
-			{
-				if(firstNamesOfStudents[i][j] == '\n')
-				{
-					firstNamesOfStudents[i][j] = '\0';
-					break;
-				}
-			}
-			//cleans stdin so fgets for last name doesnt read in excess
-			if(firstNamesOfStudents[i][firstNameSize+1] == '\0' && firstNamesOfStudents[i][firstNameSize] != '\n')
-			{
-				int toss;
-				while(((toss = fgetc(stdin))!='\n') && toss!=EOF){
-				}
-			}
+			read_line(firstNamesOfStudents[i], firstNameSize+2);
 			
 			//last name
 			
 			printf("What is the last name of %s? ", firstNamesOfStudents[i] ); //last name
-			fgets(lastNamesOfStudents[i], lastNameSize+2,stdin);
-			//cleans stdin so fgets for first name doesnt read in excess
-			for(j = 0; j<lastNameSize+2;j++)
-			{
-				if(lastNamesOfStudents[i][j] == '\n') //fgets stores new line so it must be disposed of
-				{
-					lastNamesOfStudents[i][j] = '\0'; //cuts name off
-					break;
-				}
-			}
-			if(lastNamesOfStudents[i][lastNameSize+1] == '\0' && lastNamesOfStudents[i][lastNameSize] != '\n')
-			{
-				int toss;
-				while( ((toss = fgetc(stdin))!='\n') && toss!=EOF){
-				}
-			}
+			read_line(lastNamesOfStudents[i], lastNameSize+2);
 			
 			//score
 			
@@ -228,7 +219,7 @@ int main()
 
 void printRecords(char *first, char* last, float score[], int size ) //needs to be fixed
 {
-	int i = 0,j ;
+	int i = 0;
 	
 	printf("\n\nRECORD OF STUDENTS:\n\n");
 	printf("_________________________________________________________\n");
@@ -281,23 +272,7 @@ void searchFirst(char *first, char* last, float score[], int size )
 	
 	//get user input	
 	printf("\nEnter the student's first name you want to search for: ");
-	fgets(firstName,firstNameSize+2,stdin);
-	//matching with procedure done before
-	for(i = 0; i < firstNameSize+2;i++)
-	{
-		if(firstName[i] == '\n')
-		{
-			firstName[i] = '\0';
-			break;
-		}
-	}
-	//cleans stdin so fgets for last name doesnt read in excess
-	if(firstName[firstNameSize+1] == '\0' && firstName[firstNameSize] != '\n')
-	{
-		int toss;
-		while(((toss = fgetc(stdin))!='\n') && toss!=EOF){
-		}
-	}
+	read_line(firstName, firstNameSize+2);
 	
 	
 	//capatalize the letters of query search if lower case
@@ -375,23 +350,7 @@ void searchLast(char *first, char* last, float score[], int size )
 	
 	//get user input	
 	printf("\nEnter the student's last name you want to search for: ");
-	fgets(lastName,lastNameSize+2,stdin);
-	//matching with procedure done before
-	for(i = 0; i < lastNameSize+2;i++)
-	{
-		if(lastName[i] == '\n')
-		{
-			lastName[i] = '\0';
-			break;
-		}
-	}
-	//cleans stdin so fgets for last name doesnt read in excess
-	if(lastName[lastNameSize+1] == '\0' && lastName[lastNameSize] != '\n')
-	{
-		int toss;
-		while(((toss = fgetc(stdin))!='\n') && toss!=EOF){
-		}
-	}
+	read_line(lastName, lastNameSize+2);
 	
 	
 	//capatalize the letters of query search if lower case
@@ -531,11 +490,10 @@ void sortScore(char *first, char* last, float score[], int size )
 */
 void sortLastName(char *first, char* last, float score[], int size )
 {
-	int i,j,z;
+	int i,j;
 	
 	char swapFirst[firstNameSize + 2];
 	char swapLast[lastNameSize + 2];
-	char temp;
 	//bubble sort it
 	for(i = 0; i< size-1; i++)
 	{
@@ -605,7 +563,7 @@ void sortLastName(char *first, char* last, float score[], int size )
 
 void maxScore(char *first, char* last, float score[], int size )
 {
-	int i = 0,j,z = 0;
+	int i = 0,z = 0;
 	float max = score[0];
 	
 	printf("\n\nStudents With Highest Score:\n\n");
@@ -667,7 +625,7 @@ void maxScore(char *first, char* last, float score[], int size )
 
 void minScore(char *first, char* last, float score[], int size )
 {
-	int i = 0,j,z = 0;
+	int i = 0,z = 0;
 	float min = score[0];
 	printf("\n\nStudents With lowest Score:\n\n");
 	printf("_________________________________________________________\n");
